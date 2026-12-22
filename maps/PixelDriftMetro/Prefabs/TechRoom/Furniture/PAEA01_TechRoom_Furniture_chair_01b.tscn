@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Meshes/PAEA01_TechRoom_Furniture_chair_01b.glb" id="1"]
+[ext_resource type="Material" path="res://maps/PixelDriftMetro/Materials/Metro_new.tres" id="2"]
+
+[node name="PAEA01_TechRoom_Furniture_chair_01b" instance=ExtResource("1")]
+
+[node name="PAEA01_TechRoom_Furniture_chair_01b" parent="." index="0"]
+surface_material_override/0 = ExtResource("2")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Meshes/PAEA01_WallDecor_Light_neon_01d.glb" id="1"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/Ground/Stairs/PAEA01_Ground_Stairs_BackUp_01a.tscn" id="2"]
+
+[node name="PAEA01_WallDecor_Light_neon_01d" type="Node3D"]
+
+[node name="PAEA01_WallDecor_Light_neon_01d" parent="." instance=ExtResource("1")]
+[node name="Point Light" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -0, 0, 0.285999)

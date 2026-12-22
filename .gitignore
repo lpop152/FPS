@@ -1,0 +1,9 @@
+# Godot 自动生成的缓存
+.godot/
+
+# 打包产物和压缩包
+build/
+dist/
+video/*.exe
+video/*.pck
+*.zip

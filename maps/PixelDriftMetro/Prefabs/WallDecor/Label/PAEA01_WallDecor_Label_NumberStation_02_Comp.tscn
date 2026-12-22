@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Label/PAEA01_WallDecor_Label_NumberStation_02.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Label/PAEA01_WallDecor_Label_NumberPlace_01a.tscn" id="2"]
+
+[node name="PAEA01_WallDecor_Label_NumberStation_02_Comp" type="Node3D"]
+
+[node name="PAEA01_WallDecor_Label_NumberStation_02_PRE2 (9)" parent="." instance=ExtResource("1")]
+transform = Transform3D(-1, -0, 0.000006, 0, 1, 0, -0.000006, 0, -1, -7.265373, 4.362995, 0.553055)
+
+[node name="PAEA01_WallDecor_Label_NumberStation_02_PRE2 (8)" parent="." instance=ExtResource("1")]
+transform = Transform3D(-1, -0, 0.000006, 0, 1, 0, -0.000006, 0, -1, 6.434609, 4.362995, 0.553055)
+
+[node name="PAEA01_WallDecor_Label_NumberPlace_01a_PRE (13)" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 6.504631, 3.922995, 0.383041)
+
+[node name="PAEA01_WallDecor_Label_NumberPlace_01a_PRE (14)" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -7.195351, 3.922995, 0.383041)

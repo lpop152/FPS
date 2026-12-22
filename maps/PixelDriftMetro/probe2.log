@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE START
+LOADING res://Scenes/Shooter.tscn
+SCENE res://Scenes/Shooter.tscn
+  meshes=877 collision=858 lights=169 cameras=1
+  AABB pos=(-177.0064, -13.5167, -100.299) size=(396.587, 42.57161, 300.2992)
+  camera pos=(-22.0, 4.2, 7.0)
+LOADING res://Scenes/Demo.tscn
+SCENE res://Scenes/Demo.tscn
+  meshes=2158 collision=2116 lights=261 cameras=1
+  AABB pos=(-247.0009, -5.601229, -180.3) size=(469.8927, 34.66243, 242.05)
+  camera pos=(37.48482, 4.2, -29.48497)
+PROBE DONE

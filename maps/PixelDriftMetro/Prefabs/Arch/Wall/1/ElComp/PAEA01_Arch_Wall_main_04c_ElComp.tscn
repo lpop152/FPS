@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Meshes/PAEA01_Arch_Wall_main_01b.glb" id="1"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Electric/PAEA01_WallDecor_Electric_Box_01c.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Electric/PAEA01_WallDecor_Pipe_LF_02d.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Electric/PAEA01_WallDecor_Pipe_Main_02a.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/WallDecor/Electric/PAEA01_WallDecor_Electric_Box_01a.tscn" id="5"]
+
+[node name="PAEA01_Arch_Wall_main_04c_ElComp" type="Node3D"]
+
+[node name="PAEA01_Arch_Wall_main_01b" parent="." instance=ExtResource("1")]
+
+[node name="CollisionShape3D" parent="PAEA01_Arch_Wall_main_01b/PAEA01_Arch_Wall_main_01b/StaticBody3D" index="0"]
+disabled = true
+
+[node name="PAEA01_WallDecor_Electric_Box_01c_PRE2 (1)" parent="." instance=ExtResource("2")]
+transform = Transform3D(-0.000004, -0.000008, -1.3023, -1.3023, -0, 0.000004, -0, 1.3023, -0.000008, -4.48, 3.870039, 0.049977)
+
+[node name="PAEA01_WallDecor_Pipe_LF_02d_PRE2" parent="." instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0.000006, -0, 1, 0, -0.000006, -0, -1, 4.099997, 7.740039, 0.990022)
+
+[node name="PAEA01_WallDecor_Pipe_Main_02a_PRE2" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, -0, 0, 0, 0.6981, 0, -0, 0, 1, 0.218995, 4.373039, 1.185998)
+
+[node name="PAEA01_WallDecor_Electric_Box_01a_PRE2 (1)" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, -0.000006, -0, 1, 0, 0.000006, 0, 1, 0.16183, 3.969039, 0.720002)

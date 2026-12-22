@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Shell.gd" id="1_shell"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_shell"]
+height = 0.045
+radius = 0.009
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shell"]
+height = 0.045
+top_radius = 0.009
+bottom_radius = 0.009
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brass"]
+albedo_color = Color(0.85, 0.66, 0.22, 1)
+metallic = 0.8
+roughness = 0.35
+
+[node name="Shell" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 3
+mass = 0.01
+script = ExtResource("1_shell")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_shell")
+material_override = SubResource("StandardMaterial3D_brass")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_shell")

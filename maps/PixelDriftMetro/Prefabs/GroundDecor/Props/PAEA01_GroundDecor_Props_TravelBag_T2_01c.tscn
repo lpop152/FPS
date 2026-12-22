@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Meshes/PAEA01_GroundDecor_Props_TravelBag_T2_01c.glb" id="1"]
+
+[node name="PAEA01_GroundDecor_Props_TravelBag_T2_01c" instance=ExtResource("1")]

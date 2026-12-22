@@ -1,0 +1,616 @@
+[gd_scene format=3 uid="uid://bi6mp1occ27jl"]
+
+[ext_resource type="Script" uid="uid://cna8nje6siby5" path="res://scripts/Player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dcy2g25b6lhtb" path="res://scripts/Weapon.gd" id="2_weapon"]
+[ext_resource type="PackedScene" uid="uid://x4ytksnuvb44" path="res://assets/models/quaternius_rifle.glb" id="3_rifle_model"]
+[ext_resource type="PackedScene" uid="uid://ci8rrwtaljy61" path="res://assets/models/kenney_shotgun.glb" id="4_shotgun_model"]
+[ext_resource type="PackedScene" uid="uid://xxptdagox4eu" path="res://assets/models/quaternius_pistol.glb" id="5_deagle_model"]
+[ext_resource type="PackedScene" uid="uid://cmy7s3jk7217w" path="res://assets/models/kenney_sniper.glb" id="6_sniper_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="mat_receiver"]
+albedo_color = Color(0.085, 0.095, 0.105, 1)
+metallic = 0.82
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="mesh_receiver"]
+size = Vector3(0.09, 0.11, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="mat_barrel"]
+albedo_color = Color(0.06, 0.065, 0.072, 1)
+metallic = 0.92
+roughness = 0.26
+
+[sub_resource type="BoxMesh" id="mesh_handguard"]
+size = Vector3(0.08, 0.08, 0.3)
+
+[sub_resource type="CylinderMesh" id="mesh_barrel"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.28
+
+[sub_resource type="StandardMaterial3D" id="mat_mag"]
+albedo_color = Color(0.16, 0.17, 0.15, 1)
+metallic = 0.45
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="mesh_mag"]
+size = Vector3(0.07, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat_polymer"]
+albedo_color = Color(0.055, 0.06, 0.065, 1)
+metallic = 0.05
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="mesh_magbase"]
+size = Vector3(0.075, 0.022, 0.105)
+
+[sub_resource type="BoxMesh" id="mesh_sight_base"]
+size = Vector3(0.06, 0.012, 0.016)
+
+[sub_resource type="BoxMesh" id="mesh_rear_post"]
+size = Vector3(0.012, 0.05, 0.014)
+
+[sub_resource type="BoxMesh" id="mesh_front_base"]
+size = Vector3(0.024, 0.012, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_front_post"]
+size = Vector3(0.012, 0.05, 0.012)
+
+[sub_resource type="BoxMesh" id="mesh_sight_ear"]
+size = Vector3(0.01, 0.04, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="mat_detail"]
+albedo_color = Color(0.3, 0.32, 0.34, 1)
+metallic = 0.88
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="mesh_rail"]
+size = Vector3(0.055, 0.012, 0.38)
+
+[sub_resource type="BoxMesh" id="mesh_rail_tooth"]
+size = Vector3(0.06, 0.009, 0.012)
+
+[sub_resource type="BoxMesh" id="mesh_hg_rail"]
+size = Vector3(0.05, 0.012, 0.28)
+
+[sub_resource type="BoxMesh" id="mesh_ejection"]
+size = Vector3(0.006, 0.04, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_charging"]
+size = Vector3(0.02, 0.012, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_magwell"]
+size = Vector3(0.1, 0.05, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_tg_bar"]
+size = Vector3(0.012, 0.01, 0.11)
+
+[sub_resource type="BoxMesh" id="mesh_tg_post"]
+size = Vector3(0.012, 0.05, 0.008)
+
+[sub_resource type="BoxMesh" id="mesh_trigger"]
+size = Vector3(0.006, 0.04, 0.006)
+
+[sub_resource type="CylinderMesh" id="mesh_buffer"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.14
+
+[sub_resource type="BoxMesh" id="mesh_buttpad"]
+size = Vector3(0.08, 0.14, 0.025)
+
+[sub_resource type="CylinderMesh" id="mesh_hider"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.06
+
+[sub_resource type="BoxMesh" id="mesh_vent"]
+size = Vector3(0.004, 0.02, 0.022)
+
+[sub_resource type="StandardMaterial3D" id="mat_flash"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.42, 0.75)
+
+[sub_resource type="PlaneMesh" id="mesh_flash"]
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_p_slide"]
+size = Vector3(0.076, 0.076, 0.27)
+
+[sub_resource type="BoxMesh" id="mesh_p_slide_top"]
+size = Vector3(0.048, 0.012, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_p_frame"]
+size = Vector3(0.07, 0.05, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_p_grip"]
+size = Vector3(0.07, 0.17, 0.09)
+
+[sub_resource type="CylinderMesh" id="mesh_p_barrel"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.05
+
+[sub_resource type="BoxMesh" id="mesh_p_sight"]
+size = Vector3(0.012, 0.04, 0.012)
+
+[sub_resource type="BoxMesh" id="mesh_p_hammer"]
+size = Vector3(0.022, 0.032, 0.016)
+
+[sub_resource type="BoxMesh" id="mesh_p_tg"]
+size = Vector3(0.012, 0.01, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_p_mag"]
+size = Vector3(0.048, 0.12, 0.064)
+
+[sub_resource type="BoxMesh" id="mesh_p_magbase"]
+size = Vector3(0.054, 0.02, 0.07)
+
+[node name="Player" type="CharacterBody3D" unique_id=1490209933]
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1047277321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="." unique_id=988825417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Cam" type="Camera3D" parent="Head" unique_id=1534340784]
+near = 0.02
+
+[node name="Weapon" type="Node3D" parent="Head/Cam" unique_id=419438908]
+transform = Transform3D(0.9992001, 0, 0.039989334, 0, 1, 0, -0.039989334, 0, 0.9992001, 0.26, -0.22, -0.5)
+script = ExtResource("2_weapon")
+
+[node name="ReloadRig" type="Node3D" parent="Head/Cam/Weapon" unique_id=336427245]
+
+[node name="ViewKick" type="Node3D" parent="Head/Cam/Weapon/ReloadRig" unique_id=253099015]
+
+[node name="AR15" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=215401137]
+visible = false
+
+[node name="Receiver" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1248914496]
+material_override = SubResource("mat_receiver")
+mesh = SubResource("mesh_receiver")
+
+[node name="Handguard" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1653106694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.35)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_handguard")
+
+[node name="Barrel" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1726790767]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, 0.01, -0.62)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_barrel")
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=975339183]
+transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, 0, -0.13, 0.02)
+
+[node name="MagBody" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15/Magazine" unique_id=975997607]
+material_override = SubResource("mat_mag")
+mesh = SubResource("mesh_mag")
+
+[node name="MagBase" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15/Magazine" unique_id=2124022489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.105, 0)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_magbase")
+
+[node name="Grip" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1501519048]
+transform = Transform3D(0.9800666, 0.19866933, 0, -0.19866933, 0.9800666, 0, 0, 0, 1, 0, -0.13, 0.18)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_mag")
+
+[node name="Stock" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=618172200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.34)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_mag")
+
+[node name="RearBase" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1393922322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_sight_base")
+
+[node name="RearPostL" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1916176054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024, 0.1, 0)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rear_post")
+
+[node name="RearPostR" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=802711976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, 0.1, 0)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rear_post")
+
+[node name="FrontBase" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=931208060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, -0.5)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_front_base")
+
+[node name="FrontPost" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1788867379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.5)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_front_post")
+
+[node name="SightEarL" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=2034778176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0.105, 0)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_sight_ear")
+
+[node name="SightEarR" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=561517616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.105, 0)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_sight_ear")
+
+[node name="ReceiverRail" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1664567915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_rail")
+
+[node name="RailTooth_00" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1659925955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, -0.16)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_01" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=879130519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, -0.115)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_02" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1840439041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, -0.07)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_03" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=978480310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, -0.025)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_04" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=354486071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0.02)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_05" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=531568081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0.065)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_06" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=707089068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0.11)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="RailTooth_07" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1943735622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0.155)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_rail_tooth")
+
+[node name="HandguardRail" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=686290847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.35)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_hg_rail")
+
+[node name="EjectionPort" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=140995288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.047, 0.015, -0.02)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_ejection")
+
+[node name="ChargingHandle" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1531479320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.075, 0.14)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_charging")
+
+[node name="Magwell" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1730651004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0.02)
+material_override = SubResource("mat_receiver")
+mesh = SubResource("mesh_magwell")
+
+[node name="TriggerGuardBar" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=586152397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.14)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_tg_bar")
+
+[node name="TriggerGuardFront" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=68425982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.078, 0.09)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_tg_post")
+
+[node name="TriggerGuardBack" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=492105295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.078, 0.19)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_tg_post")
+
+[node name="Trigger" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1463127231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.145)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_trigger")
+
+[node name="BufferTube" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=563301739]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, 0, 0.25)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_buffer")
+
+[node name="Buttpad" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1557407968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.42)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_buttpad")
+
+[node name="FlashHider" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1142025650]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, 0.01, -0.77)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_hider")
+
+[node name="VentL_00" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1104515957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.005, -0.26)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentL_01" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=662232972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.005, -0.32)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentL_02" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1155121248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.005, -0.38)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentL_03" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=26043520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.005, -0.44)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentR_00" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1455285790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.005, -0.26)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentR_01" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=853703029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.005, -0.32)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentR_02" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1104333135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.005, -0.38)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="VentR_03" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=1537278626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.005, -0.44)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_vent")
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15" unique_id=500329122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.78)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15/Muzzle" unique_id=1976946215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.06)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15/Muzzle" unique_id=541959151]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.06)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/AR15/Muzzle" unique_id=876757828]
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Pistol" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=1142697597]
+visible = false
+
+[node name="Slide" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=816769527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.06)
+material_override = SubResource("mat_receiver")
+mesh = SubResource("mesh_p_slide")
+
+[node name="SlideTop" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1371050829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.079, -0.06)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_p_slide_top")
+
+[node name="Frame" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1462427535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_p_frame")
+
+[node name="Grip" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1699074712]
+transform = Transform3D(1, 0, 0, 0, 0.97589743, 0.21822962, 0, -0.21822962, 0.97589743, 0, -0.135, 0.055)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_p_grip")
+
+[node name="Barrel" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=789382007]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0, 0.035, -0.205)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_p_barrel")
+
+[node name="RearSightL" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=672781353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022, 0.1, 0.045)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_p_sight")
+
+[node name="RearSightR" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1567646608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022, 0.1, 0.045)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_p_sight")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1667532487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.175)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_p_sight")
+
+[node name="Hammer" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1376229923]
+transform = Transform3D(1, 0, 0, 0, 0.9553365, 0.29552022, 0, -0.29552022, 0.9553365, 0, 0.08, 0.085)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_p_hammer")
+
+[node name="TriggerGuard" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=1977369963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0.02)
+material_override = SubResource("mat_detail")
+mesh = SubResource("mesh_p_tg")
+
+[node name="Trigger" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=420407848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.02)
+material_override = SubResource("mat_barrel")
+mesh = SubResource("mesh_trigger")
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=981453988]
+transform = Transform3D(1, 0, 0, 0, 0.97589743, 0.21822962, 0, -0.21822962, 0.97589743, 0, -0.155, 0.055)
+
+[node name="MagBody" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol/Magazine" unique_id=580578529]
+material_override = SubResource("mat_mag")
+mesh = SubResource("mesh_p_mag")
+
+[node name="MagBase" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol/Magazine" unique_id=770328434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 0)
+material_override = SubResource("mat_polymer")
+mesh = SubResource("mesh_p_magbase")
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol" unique_id=604952624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.23)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol/Muzzle" unique_id=1740175139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol/Muzzle" unique_id=224307543]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Pistol/Muzzle" unique_id=1301415768]
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Rifle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=1771099212]
+visible = false
+
+[node name="Model" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle" unique_id=738829306 instance=ExtResource("3_rifle_model")]
+transform = Transform3D(-0.45, 0, -3.9115548e-08, 0, 0.45, 0, 3.9115548e-08, 0, -0.45, 0, 0, 0)
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle" unique_id=1391996815]
+transform = Transform3D(0.99680173, -0.07991469, 0, 0.07991469, 0.99680173, 0, 0, 0, 1, 0, -0.06, 0.02)
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle" unique_id=140557882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.42)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle/Muzzle" unique_id=667311223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle/Muzzle" unique_id=502576208]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Rifle/Muzzle" unique_id=487775276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0038117468, -0.046752334, 0.09524238)
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Shotgun" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=492541944]
+visible = false
+
+[node name="Model" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun" unique_id=1628135825 instance=ExtResource("4_shotgun_model")]
+transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, 0, 0, -1.3, 0, -0.03, -0.08)
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun" unique_id=101126807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.02)
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun" unique_id=821799125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.45)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun/Muzzle" unique_id=96092761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun/Muzzle" unique_id=1627213811]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Shotgun/Muzzle" unique_id=147332061]
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Deagle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=1680512611]
+visible = false
+
+[node name="Model" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle" unique_id=344298602 instance=ExtResource("5_deagle_model")]
+transform = Transform3D(-0.46, 0, 0, 0, 0.46, 0, 0, 0, -0.46, 0, -0.1, -0.2)
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle" unique_id=546137085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle" unique_id=1402148351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.46)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle/Muzzle" unique_id=372276022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle/Muzzle" unique_id=1047284125]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Deagle/Muzzle" unique_id=193904169]
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Sniper" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick" unique_id=1012974450]
+
+[node name="Model" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper" unique_id=1511669114 instance=ExtResource("6_sniper_model")]
+transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, 0, 0, -0.9, 0, -0.05, -0.12)
+
+[node name="Magazine" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper" unique_id=1526987140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.18)
+
+[node name="Muzzle" type="Node3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper" unique_id=118136123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.0967, -0.592)
+
+[node name="Flash" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper/Muzzle" unique_id=945397803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="FlashB" type="MeshInstance3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper/Muzzle" unique_id=1286672154]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -0.05)
+visible = false
+material_override = SubResource("mat_flash")
+mesh = SubResource("mesh_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/Cam/Weapon/ReloadRig/ViewKick/Sniper/Muzzle" unique_id=432689010]
+light_color = Color(1, 0.66, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0

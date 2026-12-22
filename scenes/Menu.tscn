@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Menu.gd" id="1_menu"]
+[ext_resource type="Shader" path="res://shaders/menu_blur.gdshader" id="2_blur"]
+
+[sub_resource type="ShaderMaterial" id="blur_mat"]
+shader = ExtResource("2_blur")
+shader_parameter/blur_radius = 4.5
+shader_parameter/darkness = 0.74
+
+[node name="Menu" type="CanvasLayer"]
+layer = 10
+process_mode = 3
+script = ExtResource("1_menu")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="Blur" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("blur_mat")
+color = Color(1, 1, 1, 1)

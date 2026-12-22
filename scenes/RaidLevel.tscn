@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/RaidLevel.gd" id="1_raid"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/Menu.tscn" id="4_menu"]
+
+[node name="RaidLevel" type="Node3D"]
+script = ExtResource("1_raid")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.05, 0)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Menu" parent="." instance=ExtResource("4_menu")]

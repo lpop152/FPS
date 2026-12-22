@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/GroundDecor/Props/PAEA01_GroundDecor_Props_TicketBarier_01a.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://maps/PixelDriftMetro/Prefabs/GroundDecor/Props/PAEA01_GroundDecor_Props_TicketBarier_01b.tscn" id="2"]
+
+[node name="PAEA01_GroundDecor_Props_TicketBarier_01a_COMP" type="Node3D"]
+
+[node name="PAEA01_GroundDecor_Props_TicketBarier_01a_PRE (1)" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.029999, 0, -1.929993)
+
+[node name="PAEA01_GroundDecor_Props_TicketBarier_01b_PRE (1)" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -0.029999, 0, 1.22)
